@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0f0f13;
+            --surface: #1a1a24;
+            --border: #2a2a3a;
+            --text: #e4e4ed;
+            --text-secondary: #9090a8;
+            --accent: #6c63ff;
+            --accent-light: #8b83ff;
+            --gradient-1: linear-gradient(135deg, #6c63ff, #3b82f6);
+            --gradient-2: linear-gradient(135deg, #f472b6, #ec4899);
+            --gradient-3: linear-gradient(135deg, #34d399, #10b981);
+            --gradient-4: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 0 40px rgba(108, 99, 255, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 32px;
+            padding-left: 16px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:nth-child(1)::before { background: var(--gradient-1); }
+        .project-card:nth-child(2)::before { background: var(--gradient-2); }
+        .project-card:nth-child(3)::before { background: var(--gradient-3); }
+        .project-card:nth-child(4)::before { background: var(--gradient-4); }
+        .project-card:nth-child(5)::before { background: var(--gradient-1); }
+        .project-card:nth-child(6)::before { background: var(--gradient-2); }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card:hover::before { opacity: 1; }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .project-card:nth-child(1) .card-icon { background: rgba(108, 99, 255, 0.15); }
+        .project-card:nth-child(2) .card-icon { background: rgba(244, 114, 182, 0.15); }
+        .project-card:nth-child(3) .card-icon { background: rgba(52, 211, 153, 0.15); }
+        .project-card:nth-child(4) .card-icon { background: rgba(251, 191, 36, 0.15); }
+        .project-card:nth-child(5) .card-icon { background: rgba(108, 99, 255, 0.15); }
+        .project-card:nth-child(6) .card-icon { background: rgba(244, 114, 182, 0.15); }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-card .desc {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--accent-light);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.75rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero { padding: 60px 24px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="avatar">B</div>
+            <h1>Project Showcase</h1>
+            <p>探索我的项目集合 — 从设计到开发，记录每一个创意的实现过程</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="card-icon">🎨</div>
+                <h3>Design System</h3>
+                <p class="desc">一套完整的设计系统，包含组件库、色彩规范和排版指南，确保产品体验的一致性。</p>
+                <div class="tags">
+                    <span class="tag">UI/UX</span>
+                    <span class="tag">Design Token</span>
+                    <span class="tag">Figma</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">📱</div>
+                <h3>Mobile App</h3>
+                <p class="desc">跨平台移动应用，提供流畅的用户体验和优雅的交互动效。</p>
+                <div class="tags">
+                    <span class="tag">React Native</span>
+                    <span class="tag">TypeScript</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">🌐</div>
+                <h3>Web Platform</h3>
+                <p class="desc">高性能 Web 平台，采用现代化架构，支持大规模并发访问。</p>
+                <div class="tags">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">Tailwind</span>
+                    <span class="tag">Vercel</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">🤖</div>
+                <h3>AI Assistant</h3>
+                <p class="desc">智能助手应用，集成自然语言处理能力，提升工作效率。</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">LLM</span>
+                    <span class="tag">API</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">📊</div>
+                <h3>Data Dashboard</h3>
+                <p class="desc">数据可视化看板，实时展示业务核心指标，辅助决策分析。</p>
+                <div class="tags">
+                    <span class="tag">D3.js</span>
+                    <span class="tag">ECharts</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">🔧</div>
+                <h3>DevTools</h3>
+                <p class="desc">开发者工具集合，自动化构建、测试和部署流程。</p>
+                <div class="tags">
+                    <span class="tag">CLI</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Docker</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Built with ❤️ by <a href="https://github.com/betsycheng523-cf" target="_blank">betsycheng523-cf</a> · Powered by GitHub Pages</p>
+    </footer>
+</body>
+</html>
